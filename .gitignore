@@ -1,0 +1,99 @@
+# ==========================================
+# Python & Virtual Environments
+# ==========================================
+# Thư mục môi trường ảo
+backend/venv/
+.venv/
+venv/
+env/
+ENV/
+bin/
+lib/
+develop-eggs/
+downloads/
+eggs/
+.eggs/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Thư mục cache của Python
+**/__pycache__/
+*.py[cod]
+*$py.class
+
+# ==========================================
+# FastAPI / Uvicorn / Gunicorn
+# ==========================================
+# File log chạy ứng dụng
+*.log
+gunicorn.workers.*
+
+# ==========================================
+# Environment Variables & Secrets (Bảo mật)
+# ==========================================
+# KHÔNG ĐƯỢC push các file chứa secret key, mật khẩu database
+.env
+.env.[a-zA-Z]*
+!.env.example
+.flaskenv
+
+# ==========================================
+# Databases & Migrations
+# ==========================================
+# Nếu bạn dùng SQLite để test local
+*.sqlite3
+*.db
+
+# Thư mục cache của các công cụ ORM/Migration (nếu có)
+.tortoise/
+# Lưu ý: Nếu dùng Alembic, bạn NÊN giữ lại thư mục 'alembic/' và các file migration.
+
+# ==========================================
+# Testing & Code Quality
+# ==========================================
+# Thư mục sinh ra khi chạy Pytest
+.pytest_cache/
+.tox/
+.nox/
+.coverage
+.htmlcov/
+htmlcov/
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.mutmut-cache
+
+# Cấu hình và cache của Linters / Formatters (Ruff, MyPy, Black)
+.ruff_cache/
+.mypy_cache/
+.pyre/
+.pytype/
+.black
+.pycln
+
+# ==========================================
+# IDEs & Editors (Cấu hình cá nhân)
+# ==========================================
+# VS Code
+.vscode/
+!.vscode/extensions.json
+
+# PyCharm / JetBrains
+.idea/
+
+# Thư mục hệ thống nói chung
+.DS_Store
+Thumbs.db
+
+# Bỏ qua các thư mục chứa file lớn
+backend/data/phobert/

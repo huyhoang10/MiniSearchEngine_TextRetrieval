@@ -47,13 +47,16 @@ Dự án này nghiên cứu, triển khai và đánh giá chéo **3 phương ph�
 ## ⚙️ Kiến trúc Mô hình & Điểm sáng Kỹ thuật
 
 ### 1. TF-IDF & Cosine Similarity (Sparse Retrieval Baseline)
-* Đánh giá mức độ quan trọng của từ khóa kết hợp điều chỉnh trọng số riêng cho tiêu đề: $\text{Weight}_{\text{title}} = 5.0$, $\text{Weight}_{\text{body}} = 1.0$.
+
+* Đánh giá mức độ quan trọng của từ khóa kết hợp điều chỉnh trọng số riêng cho tiêu đề: `Weight_title = 5.0`, `Weight_body = 1.0`.
 * Đo lường độ tương đồng góc giữa Vector truy vấn và Vector tài liệu trong không gian đa chiều.
 
 ### 2. BM25Okapi (Probabilistic Ranking)
+
 * Tối ưu hóa hiện tượng bão hòa tần suất từ ($k_1 = 1.5$) và phạt độ dài văn bản ($b = 0.75$).
 * **Doc-level Field-based Weighting:** Kết hợp phân tách chỉ mục tiêu đề ($BM25_{\text{title}}$) và nội dung ($BM25_{\text{body}}$):
-  $$\text{Score}_{\text{total}} = 2.0 \times \text{Score}_{\text{title}} + \text{Score}_{\text{body}}$$
+
+$$\text{Score}_{\text{total}} = 2.0 \times \text{Score}_{\text{title}} + \text{Score}_{\text{body}}$$
 
 ### 3. PhoBERT Finetuned + Chroma Vector Database (Dense Retrieval)
 * **Fine-tuning Strategy:** Tinh chỉnh mô hình `vinai/phobert-base` bằng thư viện `Sentence-Transformers` với hàm tổn thất **MultipleNegativesRankingLoss** (xem các mẫu khác trong batch là negative samples).
